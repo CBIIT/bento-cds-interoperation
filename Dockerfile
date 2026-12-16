@@ -13,7 +13,7 @@ WORKDIR /usr/src/app
 
 # Pull latest patched Alpine packages from the selected base image line.
 RUN apk upgrade --no-cache \
-  && apk add --no-cache --upgrade 'libcrypto3>=3.5.9-r1' 'libssl3>=3.5.9-r1' \
+  && apk add --no-cache --upgrade 'libcrypto3>=3.5.10-r0' 'libssl3>=3.5.10-r0' 'busybox>=1.37.0-r32' 'ssl_client>=1.37.0-r32' \
   && rm -rf /var/cache/apk/*
 
 COPY --from=deps --chown=node:node /usr/src/app/node_modules ./node_modules
